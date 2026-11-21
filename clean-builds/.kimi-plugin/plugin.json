@@ -5,6 +5,7 @@
   "author": {
     "name": "Gautam Bhakar"
   },
+  "skills": "./skills/",
   "interface": {
     "displayName": "Clean Builds",
     "shortDescription": "Zero-warning builds through systematic cleanup.",

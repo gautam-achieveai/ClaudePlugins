@@ -1,0 +1,137 @@
+{
+  "name": "gb-plugins-marketplace",
+  "version": "1.25.1",
+  "description": "A marketplace for custom plugins and skills",
+  "author": {
+    "name": "Gautam Bhakar"
+  },
+  "skills": [
+    "./experimentation/skills/",
+    "./progress-tracking/skills/",
+    "./ado/skills/",
+    "./gh/skills/",
+    "./development/skills/",
+    "./developer-performance-review/skills/",
+    "./code-reviewer/skills/",
+    "./orleans-dev/skills/",
+    "./clean-builds/skills/",
+    "./debugging/skills/",
+    "./hitl/skills/"
+  ],
+  "commands": [
+    "./ado/commands/",
+    "./gh/commands/",
+    "./development/commands/",
+    "./code-reviewer/commands/"
+  ],
+  "agents": [
+    "./experimentation/agents/",
+    "./progress-tracking/agents/",
+    "./ado/agents/",
+    "./gh/agents/",
+    "./development/agents/",
+    "./code-reviewer/agents/",
+    "./orleans-dev/agents/",
+    "./debugging/agents/"
+  ],
+  "hooks": [
+    {
+      "event": "PreToolUse",
+      "matcher": "Bash|PowerShell",
+      "command": "node ./development/hooks/guard-bypass.mjs",
+      "timeout": 5
+    },
+    {
+      "event": "PostToolUse",
+      "matcher": "Edit|Write|MultiEdit|NotebookEdit|Bash|PowerShell",
+      "command": "node ./development/hooks/stop-gate.mjs log",
+      "timeout": 5
+    },
+    {
+      "event": "Stop",
+      "command": "node ./development/hooks/stop-gate.mjs stop",
+      "timeout": 5
+    },
+    {
+      "event": "SessionStart",
+      "matcher": "startup|resume",
+      "command": "node ./hitl/hooks/inject-context.mjs SessionStart",
+      "timeout": 5
+    },
+    {
+      "event": "SessionStart",
+      "matcher": "startup|resume",
+      "command": "node ./hitl/hooks/update-work-reminder.mjs SessionStart",
+      "timeout": 5
+    },
+    {
+      "event": "PreToolUse",
+      "matcher": "^(AskUserQuestion|request_user_input|request_user_input_async|ask_user)$",
+      "command": "node ./hitl/hooks/ask-guard.mjs",
+      "timeout": 5
+    },
+    {
+      "event": "UserPromptSubmit",
+      "command": "node ./hitl/hooks/inject-context.mjs UserPromptSubmit",
+      "timeout": 5
+    },
+    {
+      "event": "UserPromptSubmit",
+      "command": "node ./hitl/hooks/agent-messages.mjs UserPromptSubmit",
+      "timeout": 10
+    },
+    {
+      "event": "UserPromptSubmit",
+      "command": "node ./hitl/hooks/update-work-reminder.mjs UserPromptSubmit",
+      "timeout": 5
+    },
+    {
+      "event": "PostToolUse",
+      "command": "node ./hitl/hooks/agent-messages.mjs PostToolUse",
+      "timeout": 10
+    },
+    {
+      "event": "PostToolUse",
+      "command": "node ./hitl/hooks/update-work-reminder.mjs PostToolUse",
+      "timeout": 5
+    },
+    {
+      "event": "Stop",
+      "command": "node ./hitl/hooks/agent-messages.mjs Stop",
+      "timeout": 10
+    },
+    {
+      "event": "Stop",
+      "command": "node ./hitl/hooks/update-work-reminder.mjs Stop",
+      "timeout": 5
+    },
+    {
+      "event": "SessionEnd",
+      "command": "node ./hitl/hooks/update-work-reminder.mjs SessionEnd",
+      "timeout": 5
+    },
+    {
+      "event": "SubagentStart",
+      "command": "node ./hitl/hooks/update-work-reminder.mjs SubagentStart",
+      "timeout": 5
+    },
+    {
+      "event": "SubagentStop",
+      "command": "node ./hitl/hooks/update-work-reminder.mjs SubagentStop",
+      "timeout": 5
+    },
+    {
+      "event": "Interrupt",
+      "command": "node ./hitl/hooks/update-work-reminder.mjs Interrupt",
+      "timeout": 5
+    }
+  ],
+  "homepage": "https://github.com/gautam-achieveai/ClaudePlugins",
+  "interface": {
+    "displayName": "GB Plugins (All-in-One)",
+    "shortDescription": "Umbrella install of every plugin in the gb-plugins marketplace.",
+    "longDescription": "Installs all gb-plugins marketplace plugins at once: ado, gh, development, code-reviewer, progress-tracking, experimentation, debugging, clean-builds, orleans-dev, developer-performance-review, and hitl. For per-plugin granularity, add .kimi-plugin/marketplace.json via /plugins marketplace instead. Note: this enables the development stop-gate and git-bypass guard hooks plus the HITL hooks.",
+    "developerName": "Gautam Bhakar",
+    "websiteURL": "https://github.com/gautam-achieveai/ClaudePlugins"
+  }
+}
