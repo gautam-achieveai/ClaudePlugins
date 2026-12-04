@@ -54,12 +54,12 @@ request. Recheck new evidence on unchanged commits. Report local reviews locally
 ## Review Team
 
 At Step 2, give each specialist a distinct question and expected result.
-**Aim for 3-7 specialist agents per review.** Too many duplicate work and cost;
-too few can miss important perspectives. Do not pad a tiny review to reach
-three or drop required risk coverage to fit seven. If the plan requires more,
-explain the coverage need and use focused waves of at most seven; waves limit
-fan-out, not total cost. This is team-building guidance, not another classifier
-or a reason to launch every agent below. Load
+**Aim for 3-7 specialist agents per review.** Keep tiny reviews small. Never
+drop required risk coverage. Explain extra lanes and use waves of at most seven.
+Waves limit fan-out, not total cost. This is not another classifier or a reason
+to run every role. For changed resume or replacement paths, ask correctness to
+trace old and new state or callbacks through the same consumer. Check one
+unchanged case. Load
 `${CLAUDE_SKILL_DIR}/reference/agent-dispatch.md` at Step 2.
 
 Bundled names below use `code-reviewer:<agent-id>`; definitions are at
