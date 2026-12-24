@@ -72,7 +72,8 @@ developer name from `git config user.name` or the PR author field.
 ## Posting Review Comments
 
 - **Inline (line) comment** — `gh api repos/<owner>/<repo>/pulls/<n>/comments`
-  with `path`, `line`, `side=RIGHT`, and `commit_id` set to the PR head SHA.
+  with `path`, `line`, `side=RIGHT`, and `commit_id` set to the reviewed head
+  SHA (the PR head, unless commits landed while the review ran).
 - **Reply in an existing thread** —
   `gh api repos/<owner>/<repo>/pulls/<n>/comments/<commentId>/replies`.
   Reply **in the thread**, not as a new top-level comment.

@@ -132,7 +132,7 @@ and workspace setup.
 
 Run the eligibility gate **before** fan-out. Empty/same-head re-reviews may still
 have new evidence or pending closure actions; follow `review-modes.md`.
-Re-run the freshness check immediately before posting.
+Before posting, stop only if merged, closed or draft (`review-modes.md`).
 
 **The review tier is not a workspace mode.** Tier chooses cost and thoroughness.
 Workspace mode chooses diff-only, worktree, or local-branch setup.

@@ -63,7 +63,7 @@ the `gh` CLI form; substitute the equivalent GitHub MCP tool when one is connect
 | Existing PR comments / threads | `gh api repos/<owner>/<repo>/pulls/<n>/comments` (review/inline) + `gh api repos/<owner>/<repo>/issues/<n>/comments` (general) + `gh pr view <n> --json comments,reviews` | `mcp__azure-devops__getPullRequestComments` |
 | Commits / history since a date | `gh api repos/<owner>/<repo>/pulls/<n>/commits` or `git log --after="<date>" origin/<source>` | `mcp__azure-devops__getCommitHistory` |
 | List active PRs | `gh pr list --state open --json number,title,isDraft,headRefName,baseRefName,createdAt,updatedAt,author` | `mcp__azure-devops__listPullRequests(status: "active", …)` |
-| Post inline (line) comment | `gh api repos/<owner>/<repo>/pulls/<n>/comments -f body=<text> -f commit_id=<headSha> -f path=<file> -F line=<line> -f side=RIGHT` | `mcp__azure-devops__addPullRequestInlineComment` |
+| Post inline (line) comment | `gh api repos/<owner>/<repo>/pulls/<n>/comments -f body=<text> -f commit_id=<reviewedHeadSha> -f path=<file> -F line=<line> -f side=RIGHT` | `mcp__azure-devops__addPullRequestInlineComment` |
 | Post file-level comment | GitHub has no line-less file comment → anchor an inline comment to the file's first changed line, or fall back to a general comment that names the file | `mcp__azure-devops__addPullRequestFileComment` |
 | Post general PR comment | `gh pr comment <n> --body <text>` | `mcp__azure-devops__addPullRequestComment` |
 | Reply to a comment thread | `gh api repos/<owner>/<repo>/pulls/<n>/comments/<commentId>/replies -f body=<text>` | `mcp__azure-devops__replyToComment` |
