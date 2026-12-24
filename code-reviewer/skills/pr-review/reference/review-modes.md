@@ -36,8 +36,17 @@ Otherwise stop and report if any of these is true:
   since. (A new commit means re-review, not a repeat review — see
   [re-review-workflow.md](re-review-workflow.md).)
 
-Re-run this same check once more immediately before posting. A PR that was
-merged or updated while the review ran should not receive stale feedback.
+Re-run the lifecycle part of this check once more immediately before posting:
+
+- **Merged, closed or turned into a draft** while the review ran: do not post.
+  Report and stop.
+- **Still open, but the head moved** past the pinned `headCommit`: **post
+  anyway.** The findings describe the reviewed commit and are still something
+  the author can act on. Publish them pinned to that commit
+  ([head-moved.md](../../post-pr-review/reference/head-moved.md)) and keep `headCommit` as the completed
+  baseline. Never re-pin a finished review to the new head, and never discard
+  completed work because the author kept pushing. The next run reviews only
+  `headCommit..<new head>` and closes the findings that the new commits fixed.
 
 This gate costs one cheap call and saves the entire fan-out on PRs that need
 nothing.

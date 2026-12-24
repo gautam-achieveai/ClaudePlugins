@@ -40,7 +40,7 @@ In this branch:
 - You MUST NOT use raw `gh`, raw `curl`, provider SDKs, provider MCP posting calls, or provider posting endpoints.
 - You MUST NOT emit or parse fenced `review-actions` YAML, or recover intended actions from free-form Markdown.
 - Never replace a rejected or partially published agent action with a host-authored summary.
-- Use only target refs, the stable round ID, and each stable action ID supplied in the publication-context block. A typed rejection is authoritative: do not retarget, move a line, flatten a reply, or invent a replacement action.
+- Use only target refs, the stable round ID, and each stable action ID supplied in the publication-context block. A typed rejection is authoritative: do not retarget, move a line, flatten a reply, or invent a replacement action. Head moved: [head-moved.md](reference/head-moved.md).
 
 ### Typed operations
 
@@ -382,11 +382,11 @@ Post `newFindings[]` in action priority, then severity order:
 > (Step 5c) into a single `comments[]` array and submit them in ONE review **before Step 6**:
 >
 > ```
-> # commit_id = PR head SHA (`gh pr view <prNumber> --json headRefOid -q .headRefOid`).
+> # commit_id = the REVIEWED head (`reviewBaseline.headCommit`). Moved? reference/head-moved.md
 > # event=COMMENT SUBMITS it (never a PENDING draft). Assemble comments in priority order.
 > gh api repos/<owner>/<repo>/pulls/<prNumber>/reviews --input - <<'JSON'
 > {
->   "commit_id": "<headSha>",
+>   "commit_id": "<reviewedHead>",
 >   "event": "COMMENT",
 >   "comments": [
 >     { "path": "<file>", "line": <line>, "side": "RIGHT", "body": "<formatted comment>" }
@@ -398,12 +398,10 @@ Post `newFindings[]` in action priority, then severity order:
 >   Omit the top-level `body` (the overall summary is its own thread in Step 6).
 > - A finding/question whose line is NOT in the PR diff cannot go in `comments[]` (GitHub
 >   422s the whole review). Anchor it to the nearest changed line in that file, or post it
->   as a general issue comment `gh pr comment <prNumber> --body <comment>` — an issue comment
->   does NOT create a review, so no empty review.
+>   as a general issue comment `gh pr comment <prNumber> --body <comment>` (no review).
 > - If the batch is empty (no new findings, no new questions), submit **no** review at all.
 > - NEVER use `POST .../pulls/<pr>/comments` on GitHub. Thread *replies*
->   (`.../pulls/<pr>/comments/<id>/replies`, Step 6) are fine — they add to a thread and
->   do not create a review.
+>   (`.../pulls/<pr>/comments/<id>/replies`, Step 6) are fine.
 >
 > (Azure DevOps has no review-wrapper: post each comment individually via the MCP tools
 > below — that never creates empty reviews.)
@@ -822,6 +820,7 @@ but answers will improve review confidence:
 4. No blocker action failed
 5. `canonicalStatePersisted` is `true`
 6. No `HANDOFF_REQUIRED` state exists
+7. The live head equals the reviewed head
 
 ```
 # Azure DevOps
